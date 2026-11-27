@@ -1,0 +1,27 @@
+{
+  "issuer_ref": "synthetic-issuer-trust-store",
+  "version": "1.0.0",
+  "synthetic_only": true,
+  "hmac_algorithm": "HMAC-SHA256",
+  "description": "本地预置的合成发行方信任材料。仅用于离线演练，非真实密钥。",
+  "issuers": [
+    {
+      "issuer_id": "iss-alpha-1",
+      "provider": "alpha",
+      "expected_audience": "target-identity-gateway",
+      "secret": "c3ludGhldGljLWhhbWFjLXNlY3JldC1hbHBoYQ=="
+    },
+    {
+      "issuer_id": "iss-beta-1",
+      "provider": "beta",
+      "expected_audience": "target-identity-gateway",
+      "secret": "c3ludGhldGljLWhtYWMtc2VjcmV0LWJldGE="
+    },
+    {
+      "issuer_id": "iss-rogue-1",
+      "provider": "unknown",
+      "expected_audience": "target-identity-gateway",
+      "secret": "bm90LXRydXN0ZWQtc3ludGhldGljLWtleQ=="
+    }
+  ]
+}

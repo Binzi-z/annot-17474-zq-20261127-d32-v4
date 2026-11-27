@@ -1,0 +1,42 @@
+{
+  "mapping_ref": "provider-role-mappings",
+  "version": "1.0.0",
+  "description": "跨版本角色映射参考对象，与代码分离。每个源 token 必须有显式处置：direct/cross_version/forbidden/missing。forbidden 与 missing 都是“无对应来源”，角色标签不得写入。",
+  "providers": {
+    "alpha": {
+      "source_format": "alpha_v1_flat",
+      "role_path": "/roles",
+      "mappings": [
+        { "source_token": "viewer",       "target_role": "viewer",   "decision": "direct",        "note": "同名直映" },
+        { "source_token": "editor",       "target_role": "editor",   "decision": "direct",        "note": "同名直映" },
+        { "source_token": "operator",     "target_role": "operator", "decision": "direct",        "note": "同名直映" },
+        { "source_token": "auditor",      "target_role": "auditor",  "decision": "direct",        "note": "同名直映" },
+        { "source_token": "admin",        "target_role": "admin",    "decision": "direct",        "note": "仅当前来源显式声明 admin 才允许" },
+        { "source_token": "legacy_viewer","target_role": "viewer",   "decision": "cross_version", "from_version": "v1", "note": "旧只读口径，显式降级映射" },
+        { "source_token": "legacy_editor","target_role": "editor",   "decision": "cross_version", "from_version": "v1", "note": "旧编辑口径，显式降级映射" },
+        { "source_token": "legacy_admin", "target_role": null,       "decision": "forbidden",     "from_version": "v1", "note": "旧管理员口径不再等于目标 admin，禁止强转" }
+      ],
+      "missing": [
+        { "source_token": "guest",     "reason": "枚举中无来宾概念，拒绝写入角色" },
+        { "source_token": "superuser", "reason": "非固定枚举来源，拒绝写入角色" },
+        { "source_token": "root",      "reason": "非固定枚举来源，拒绝写入角色" }
+      ]
+    },
+    "beta": {
+      "source_format": "beta_v2_nested",
+      "role_path": "/access/roles",
+      "mappings": [
+        { "source_token": "view",       "target_role": "viewer",   "decision": "cross_version", "from_version": "v2", "note": "v2 动词口径转固定枚举" },
+        { "source_token": "edit",       "target_role": "editor",   "decision": "cross_version", "from_version": "v2", "note": "v2 动词口径转固定枚举" },
+        { "source_token": "ops",        "target_role": "operator", "decision": "cross_version", "from_version": "v2", "note": "v2 简称口径" },
+        { "source_token": "audit",      "target_role": "auditor",  "decision": "cross_version", "from_version": "v2", "note": "v2 简称口径" },
+        { "source_token": "administrator","target_role": "admin",  "decision": "cross_version", "from_version": "v2", "note": "beta 当前版本显式管理角色声明，允许" },
+        { "source_token": "legacy_owner","target_role": null,      "decision": "forbidden",     "from_version": "v1", "note": "beta 携带的旧 owner 口径禁止升级为 admin" }
+      ],
+      "missing": [
+        { "source_token": "member",  "reason": "成员不是角色枚举成员，拒绝写入" },
+        { "source_token": "billing", "reason": "计费权限不在角色枚举内，拒绝写入" }
+      ]
+    }
+  }
+}

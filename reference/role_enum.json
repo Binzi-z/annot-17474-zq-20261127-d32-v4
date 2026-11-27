@@ -1,0 +1,14 @@
+{
+  "schema_ref": "target-role-enum",
+  "version": "1.0.0",
+  "frozen": true,
+  "description": "目标系统固定角色枚举。唯一管理角色 admin 由 is_management=true 独立标记，旧来源不得隐式升级为该角色。",
+  "roles": [
+    { "name": "viewer",    "label": "只读查看者",   "is_management": false },
+    { "name": "editor",    "label": "编辑者",       "is_management": false },
+    { "name": "operator",  "label": "运维操作员",   "is_management": false },
+    { "name": "auditor",   "label": "审计员",       "is_management": false },
+    { "name": "admin",     "label": "管理员",       "is_management": true }
+  ],
+  "management_roles": ["admin"]
+}
